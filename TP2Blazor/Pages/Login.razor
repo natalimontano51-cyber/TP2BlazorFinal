@@ -1,0 +1,43 @@
+﻿@page "/login"
+
+<h3>Login</h3>
+
+<div class="mb-3">
+    <label>Usuario</label>
+    <input class="form-control" @bind="usuario" />
+</div>
+
+<div class="mb-3">
+    <label>Contraseña</label>
+    <input type="password" class="form-control" @bind="password" />
+</div>
+
+<button class="btn btn-primary" @onclick="Validar">Ingresar</button>
+
+@if (mensaje != null)
+{
+    <div class="mt-3 alert @(exito ? "alert-success" : "alert-danger")">
+        @mensaje
+    </div>
+}
+
+@code {
+    string usuario;
+    string password;
+    string mensaje;
+    bool exito;
+
+    void Validar()
+    {
+        if (usuario == "alumno" && password == "1234")
+        {
+            mensaje = "Ingreso correcto";
+            exito = true;
+        }
+        else
+        {
+            mensaje = "Usuario o contraseña incorrectos";
+            exito = false;
+        }
+    }
+}
